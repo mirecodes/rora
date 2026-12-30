@@ -5,7 +5,7 @@ export const Methodology: React.FC = () => (
     <div className="container is-max-desktop">
       <h2 className="title is-3 has-text-centered">Methodology</h2>
       <p className="content has-text-justified">
-        RORA has six stages. The user acts in two of them, segmentation and articulation; the others are computed
+        RORA has six stages. The user takes part in segmentation and articulation, and the other four are computed
         automatically.
       </p>
       <img
@@ -39,14 +39,15 @@ export const Methodology: React.FC = () => (
         </ol>
       </div>
 
-      <h3 className="title is-4 mt-6">Automatic joint suggestion</h3>
+      <h3 className="title is-4 mt-6">Automatic Joint Suggestion Algorithm</h3>
       <p className="content has-text-justified">
-        The shape of the interface between two parts constrains the joint axis: it runs along the normal of a flat
-        interface, or along the crease where the parts meet. RORA finds the boundary of each part and fits one and two
-        separating planes to the mesh around it. The candidates are the plane normal, the line where the two planes
-        intersect, and the direction perpendicular to both. Each interface is seen from both of its parts, so the two
-        estimates are fused into one. If two parts meet at several interfaces, one more candidate is computed from all of
-        them together.
+        This rule-based algorithm recommends joints from the geometry of the part boundaries. It assumes that the shape
+        of the interface between two parts constrains the joint axis, which runs along the normal of a flat interface or
+        along the crease where the parts meet. RORA finds the boundary of each part and fits one and two separating
+        planes to the mesh around it. The candidates are the plane normal, the line where the two planes intersect, and
+        the direction perpendicular to both. Each interface is seen from both of its parts, so the two estimates are
+        fused into one. If two parts meet at several interfaces, one more candidate is computed from all of them
+        together.
       </p>
       <img
         src="./static/images/paper/joint_suggestion.jpg"

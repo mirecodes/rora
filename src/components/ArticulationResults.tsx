@@ -33,9 +33,9 @@ export const ArticulationResults: React.FC = () => {
 
         <h3 className="title is-4 mt-6">PartNet-Mobility objects</h3>
         <p className="content has-text-justified">
-          The 16 synthetic objects of our benchmark with 33 movable joints: Category I (single joint, 6 objects),
-          Category II (multiple joints on one base, 6 objects), and Category III (chain, 4 objects). Each is
-          reconstructed from rendered views of one static configuration.
+          The 16 synthetic objects of our benchmark have 33 movable joints in total. Six objects have a single joint
+          (Category I), six have multiple joints on one base (Category II), and four have joints in a chain (Category
+          III). Each is reconstructed from rendered views of one static configuration.
         </p>
       </div>
     </section>

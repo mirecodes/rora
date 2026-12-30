@@ -231,7 +231,7 @@ export const RoboticApplications: React.FC = () => {
             <h2 className="title is-3 has-text-centered">Simulation Deployment</h2>
             
             <p className="content has-text-justified">
-              RORA assets running in simulation: NVIDIA Isaac Sim and Unreal Engine.
+              RORA assets running in NVIDIA Isaac Sim and Unreal Engine.
             </p>
 
             <VideoCarousel platformTitle="NVIDIA Isaac Sim" slides={isaacSlides} />

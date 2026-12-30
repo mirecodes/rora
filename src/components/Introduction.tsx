@@ -19,7 +19,7 @@ export const Introduction: React.FC = () => (
           to move the joints or capture several configurations. The user groups the object into parts, and a{' '}
           <strong>learning-free joint suggestion</strong> algorithm estimates candidate joints from the local geometry
           at the part boundaries. The user accepts a candidate or refines it. The result is a{' '}
-          <strong>hybrid, simulation-ready asset</strong>: each link of the exported robot description file (URDF) has a
+          <strong>hybrid, simulation-ready asset</strong>. Each link of the exported robot description file (URDF) has a
           mesh and bound Gaussians, and the asset loads directly into Isaac Sim and Unreal Engine.
         </p>
       </div>

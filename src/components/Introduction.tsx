@@ -10,8 +10,9 @@ export const Introduction: React.FC = () => (
           real objects have joints, though, and <strong>conventional real-to-sim tools cannot infer them</strong>. These
           objects end up as rigid bodies, or someone has to articulate them by hand, one by one. Some methods recover
           the joints from two or more observed joint states, which becomes hard as the number of joints grows. Learned
-          models can work from a static observation, but they do not generalize well to objects outside their training
-          data.
+          models can work from a static observation, but they do not generalize well to the many real-world objects
+          outside their training data. Most of them are also mesh-based, so their assets cannot match the rendering
+          quality of GS.
         </p>
         <p>
           RORA builds an articulated asset from <strong>a single video of a static object</strong>, so there is no need

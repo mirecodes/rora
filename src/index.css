@@ -337,6 +337,11 @@ body {
 }
 
 
+/* Space between the main sections */
+#main-content > .section:not(.hero) {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
 /* Content Improvements */
 .content.has-text-justified {
   font-size: 1.1rem;

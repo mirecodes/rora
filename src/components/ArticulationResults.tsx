@@ -11,7 +11,7 @@ export const ArticulationResults: React.FC = () => {
   return (
     <section className="section" id="interactive-results">
       <div className="container is-max-desktop">
-        <h2 className="title is-3 has-text-centered">1. Interactive Articulation Results</h2>
+        <h2 className="title is-3 has-text-centered">Interactive Articulation Results</h2>
 
         <h3 className="title is-4">Articulated object rendering</h3>
         <p className="content">Select an object and move its joints.</p>

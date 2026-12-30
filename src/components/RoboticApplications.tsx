@@ -228,7 +228,7 @@ export const RoboticApplications: React.FC = () => {
       <div className="container is-max-desktop">
         <div className="columns is-centered">
           <div className="column is-full-width">
-            <h2 className="title is-3 has-text-centered">2. Simulation Deployment</h2>
+            <h2 className="title is-3 has-text-centered">Simulation Deployment</h2>
             
             <p className="content has-text-justified">
               RORA assets running in simulation: NVIDIA Isaac Sim and Unreal Engine.

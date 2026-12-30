@@ -1,14 +1,53 @@
 import React from 'react';
+import { FaFilePdf } from 'react-icons/fa';
+import { BlobVideo } from './BlobVideo';
 
 export const Hero: React.FC = () => (
+  <>
   <section className="hero">
     <div className="hero-body">
       <div className="container is-max-desktop has-text-centered">
         <h1 className="title is-1 publication-title">RORA: Realistic Object Reconstruction with Articulation</h1>
         <div className="is-size-4 publication-authors" style={{ fontWeight: 600, color: '#2b5876', marginTop: '1rem' }}>
-          <span className="author-block">Anonymous Authors</span>
+          <span className="author-block">Hyesung Lee<sup>1,2</sup>,</span>{' '}
+          <span className="author-block">Youngseon Lee<sup>2</sup>,</span>{' '}
+          <span className="author-block">Kyutae Lee<sup>3</sup>,</span>{' '}
+          <span className="author-block">Dongjun Lee<sup>2</sup>,</span>{' '}
+          <span className="author-block">Yongseok Lee<sup>3,*</sup></span>
+        </div>
+        <div className="is-size-6 publication-authors">
+          <div><sup>1</sup>D-MAVT, ETH Zurich, Zurich, Switzerland</div>
+          <div><sup>2</sup>Dept. of Mechanical Engineering, Seoul National University, Seoul, Korea</div>
+          <div><sup>3</sup>Dept. of Robotics and Mechatronics Engineering, DGIST, Daegu, Korea</div>
+          <div><sup>*</sup>Corresponding author: <a href="mailto:yslee@dgist.ac.kr">yslee@dgist.ac.kr</a></div>
+        </div>
+        <div className="publication-links">
+          <span className="link-block">
+            <a href="https://arxiv.org/pdf/2608.04842" target="_blank" rel="noreferrer"
+              className="external-link button is-normal is-rounded is-dark">
+              <span className="icon"><FaFilePdf /></span>
+              <span>Paper</span>
+            </a>
+          </span>{' '}
+          <span className="link-block">
+            <a href="https://arxiv.org/abs/2608.04842" target="_blank" rel="noreferrer"
+              className="external-link button is-normal is-rounded is-dark">
+              <span className="icon"><i className="ai ai-arxiv"></i></span>
+              <span>arXiv</span>
+            </a>
+          </span>
         </div>
       </div>
     </div>
   </section>
+
+  <section className="hero teaser" id="overview">
+    <div className="container is-max-desktop">
+      <div className="hero-body">
+        <h2 className="title is-3 has-text-centered mb-5">Overview</h2>
+        <BlobVideo autoPlay controls muted loop width="100%" src="./static/videos/overview.mp4" />
+      </div>
+    </div>
+  </section>
+  </>
 );

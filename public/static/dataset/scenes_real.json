@@ -4,7 +4,7 @@
       "id": "real_diffuser",
       "name": "Real Diffuser",
       "description": "real_diffuser scene",
-      "path": "ours/apr_diffuser",
+      "path": "ours/real_diffuser",
       "gaussians": [
         {
           "id": 1,
@@ -28,7 +28,7 @@
       "id": "real_doorlock",
       "name": "Real Doorlock",
       "description": "real_doorlock scene",
-      "path": "ours/apr_doorlock",
+      "path": "ours/real_doorlock",
       "gaussians": [
         {
           "id": 1,
@@ -47,7 +47,7 @@
       "id": "real_extinguisher",
       "name": "Real Extinguisher",
       "description": "real_extinguisher scene",
-      "path": "ours/apr_extinguisher",
+      "path": "ours/real_extinguisher",
       "gaussians": [
         {
           "id": 1,
@@ -66,7 +66,7 @@
       "id": "real_gum",
       "name": "Real Gum",
       "description": "real_gum scene",
-      "path": "ours/apr_gum",
+      "path": "ours/real_gum",
       "gaussians": [
         {
           "id": 1,
@@ -85,7 +85,7 @@
       "id": "real_lamp",
       "name": "Real Lamp",
       "description": "real_lamp scene",
-      "path": "ours/apr_lamp",
+      "path": "ours/real_lamp",
       "gaussians": [
         {
           "id": 1,
@@ -109,7 +109,7 @@
       "id": "real_laptop",
       "name": "Real Laptop",
       "description": "real_laptop scene",
-      "path": "ours/apr_laptop",
+      "path": "ours/real_laptop",
       "gaussians": [
         {
           "id": 1,
@@ -128,7 +128,7 @@
       "id": "real_microwave",
       "name": "Real Microwave",
       "description": "real_microwave scene",
-      "path": "ours/apr_microwave",
+      "path": "ours/real_microwave",
       "gaussians": [
         {
           "id": 1,
@@ -147,7 +147,7 @@
       "id": "real_shaker",
       "name": "Real Shaker",
       "description": "real_shaker scene",
-      "path": "ours/apr_shaker",
+      "path": "ours/real_shaker",
       "gaussians": [
         {
           "id": 1,
@@ -171,7 +171,7 @@
       "id": "real_grinder",
       "name": "Real Grinder",
       "description": "real_grinder scene",
-      "path": "./static/dataset/real_grinder",
+      "path": "ours/real_grinder",
       "gaussians": [
         {
           "id": 1,
@@ -190,7 +190,7 @@
       "id": "real_spray",
       "name": "Real Spray",
       "description": "real_spray scene",
-      "path": "./static/dataset/real_spray",
+      "path": "ours/real_spray",
       "gaussians": [
         {
           "id": 1,
@@ -214,7 +214,7 @@
       "id": "real_toolbox",
       "name": "Real Toolbox",
       "description": "real_toolbox scene",
-      "path": "./static/dataset/real_toolbox",
+      "path": "ours/real_toolbox",
       "gaussians": [
         {
           "id": 1,
@@ -248,7 +248,7 @@
       "id": "real_wifi",
       "name": "Real Wifi",
       "description": "real_wifi scene",
-      "path": "./static/dataset/real_wifi",
+      "path": "ours/real_wifi",
       "gaussians": [
         {
           "id": 1,

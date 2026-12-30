@@ -6,7 +6,7 @@ import URDFLoader from 'urdf-loader';
 import { OrbitControls } from 'three/addons/controls/OrbitControls';
 import type { SceneConfig, SplatLoadState, RobotMetadata, JointMetadata, LinkTreeLine } from '../components/Renderer/types';
 import yaml from 'js-yaml';
-import { DATA_ROOT, sceneUrl } from '../components/Renderer/constants';
+import { DATA_ROOT, HF_ROOT } from '../components/Renderer/constants';
 import { SANDBOXED } from '../components/Renderer/sandboxFetch';
 
 interface UseGaussianViewerOptions {
@@ -207,7 +207,7 @@ export function useGaussianViewer({
       if (aborted) return;
 
       const loader = new URDFLoader();
-      const sceneRoot = sceneUrl(scene.path);
+      const sceneRoot = HF_ROOT + scene.path;
       const urdfPath = `${sceneRoot}/urdf/object.urdf`;
       
       try {

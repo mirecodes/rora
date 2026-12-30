@@ -49,6 +49,14 @@ export const BlobVideo: React.FC<BlobVideoProps> = ({ src, ...props }) => {
     }
   }, [videoSrc]);
 
+  // The autoplay attribute only counts while loading; this also follows later changes of the prop.
+  const { autoPlay } = props;
+  useEffect(() => {
+    if (!videoSrc) return;
+    if (autoPlay) videoRef.current?.play().catch(() => { /* blocked by the browser: the controls still work */ });
+    else videoRef.current?.pause();
+  }, [autoPlay, videoSrc]);
+
   return (
     <video
       ref={videoRef}

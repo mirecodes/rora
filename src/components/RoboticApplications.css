@@ -1,0 +1,153 @@
+/* A deck of video cards: the neighbors sit behind the front card, partly covered by it.
+   --shift puts the outer edge of a neighbor on the edge of the page column. */
+.deck {
+  --card: 54%;
+  --shift: 52.5%;
+  display: grid;
+  justify-items: center;
+  margin: 1.5rem 0 1.75rem;
+}
+
+.deck-card {
+  position: relative;
+  grid-area: 1 / 1;
+  width: var(--card);
+  aspect-ratio: 854 / 480;
+  border-radius: 16px;
+  background: #0f172a;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
+}
+
+.deck-card video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deck-card[data-offset='0'] {
+  z-index: 3;
+  box-shadow: 0 30px 60px -20px rgb(15 23 42 / 0.5), 0 8px 20px -8px rgb(15 23 42 / 0.3);
+}
+
+.deck-card[data-offset='-1'],
+.deck-card[data-offset='1'] {
+  z-index: 2;
+  filter: brightness(0.65);
+}
+
+.deck-card[data-offset='-1'] { transform: translateX(calc(-1 * var(--shift))) scale(0.8); }
+.deck-card[data-offset='1'] { transform: translateX(var(--shift)) scale(0.8); }
+
+.deck-card[data-offset='-1']:hover,
+.deck-card[data-offset='1']:hover {
+  filter: brightness(0.85);
+}
+
+/* Waiting out of sight, so the next card can slide in */
+.deck-card[data-offset='-2'],
+.deck-card[data-offset='2'] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.deck-card[data-offset='-2'] { transform: translateX(calc(-1 * var(--shift))) scale(0.6); }
+.deck-card[data-offset='2'] { transform: translateX(var(--shift)) scale(0.6); }
+
+/* Covers a card at the back, so a click anywhere on it brings it to the front */
+.deck-pick {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.deck-title {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.deck-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.deck-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.deck-arrow:hover {
+  border-color: var(--text-light);
+  background: var(--background-secondary);
+}
+
+.deck-dots {
+  display: flex;
+}
+
+/* The button is larger than the dot it shows, to be easy to hit */
+.deck-dots button {
+  padding: 12px 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.deck-dots button::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #cbd5e1;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.deck-dots button:hover::before {
+  background: var(--text-light);
+}
+
+.deck-dots button[aria-current='true']::before {
+  width: 22px;
+  background: var(--text-primary);
+}
+
+.deck-arrow:focus-visible,
+.deck-dots button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .deck {
+    --card: 80%;
+    --shift: 22%;
+  }
+
+  .deck-controls {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card,
+  .deck-dots button::before {
+    transition: none;
+  }
+}

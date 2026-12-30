@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, type ReactNode } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { SceneConfig, ScenesManifest } from './types';
 import { GaussianViewer } from './GaussianViewer';
 import { SceneSidebar } from './SceneSidebar';
@@ -9,10 +9,9 @@ import './InteractiveRenderer.css';
 
 interface InteractiveRendererProps {
   manifestFile: string;
-  description: ReactNode;
 }
 
-export default function InteractiveRenderer({ manifestFile, description }: InteractiveRendererProps) {
+export default function InteractiveRenderer({ manifestFile }: InteractiveRendererProps) {
   const [scenes, setScenes] = useState<SceneConfig[]>([]);
   const [activeScene, setActiveScene] = useState<SceneConfig | null>(null);
   const [manifestError, setManifestError] = useState<string | null>(null);
@@ -75,8 +74,6 @@ export default function InteractiveRenderer({ manifestFile, description }: Inter
           )}
         </main>
       </div>
-
-      <p className="content has-text-justified mb-0">{description}</p>
 
       {/* Row 3: Object Info */}
       <div className="renderer-row">

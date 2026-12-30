@@ -3,28 +3,8 @@ import InteractiveRenderer from './Renderer/InteractiveRenderer';
 import { EvaluationDataset } from './EvaluationDataset';
 
 const TABS = [
-  {
-    label: 'Real Objects',
-    manifest: 'scenes_real.json',
-    description: (
-      <>
-        <strong>Real-world objects.</strong> 12 everyday objects, each reconstructed from a video scan of the static
-        object. The Gaussians are bound to the links of the articulated mesh, so the photorealistic appearance follows
-        the joints.
-      </>
-    ),
-  },
-  {
-    label: 'PartNet-Mobility Objects',
-    manifest: 'scenes_partnet.json',
-    description: (
-      <>
-        <strong>PartNet-Mobility objects.</strong> The 16 synthetic objects of our benchmark with 33 movable joints:
-        Category I (single joint, 6 objects), Category II (multiple joints on one base, 6 objects), and Category III
-        (chain, 4 objects). Each is reconstructed from rendered views of one static configuration.
-      </>
-    ),
-  },
+  { label: 'Real Objects', manifest: 'scenes_real.json' },
+  { label: 'PartNet-Mobility Objects', manifest: 'scenes_partnet.json' },
 ];
 
 export const ArticulationResults: React.FC = () => {
@@ -44,7 +24,20 @@ export const ArticulationResults: React.FC = () => {
           ))}
         </div>
         {/* key: remount per tab, so nothing of the previous object stays on screen */}
-        <InteractiveRenderer key={tab.manifest} manifestFile={tab.manifest} description={tab.description} />
+        <InteractiveRenderer key={tab.manifest} manifestFile={tab.manifest} />
+
+        <h3 className="title is-4 mt-6">Real-world objects</h3>
+        <p className="content has-text-justified">
+          12 everyday objects, each reconstructed from a video scan of the static object. The Gaussians are bound to the
+          links of the articulated mesh, so the photorealistic appearance follows the joints.
+        </p>
+
+        <h3 className="title is-4 mt-6">PartNet-Mobility objects</h3>
+        <p className="content has-text-justified">
+          The 16 synthetic objects of our benchmark with 33 movable joints: Category I (single joint, 6 objects),
+          Category II (multiple joints on one base, 6 objects), and Category III (chain, 4 objects). Each is
+          reconstructed from rendered views of one static configuration.
+        </p>
 
         <EvaluationDataset />
       </div>

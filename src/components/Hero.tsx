@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaFilePdf, FaGithub } from 'react-icons/fa';
+import { FaFilePdf, FaGithub, FaYoutube } from 'react-icons/fa';
 import { BlobVideo } from './BlobVideo';
 
 export const Hero: React.FC = () => (
@@ -23,7 +23,7 @@ export const Hero: React.FC = () => (
         </div>
         <div className="publication-links">
           <span className="link-block">
-            <a href="https://arxiv.org/pdf/2608.04842" target="_blank" rel="noreferrer"
+            <a href="./static/pdfs/RORA_RA-L_2026.pdf" download
               className="external-link button is-normal is-rounded is-dark">
               <span className="icon"><FaFilePdf /></span>
               <span>Paper</span>
@@ -34,6 +34,13 @@ export const Hero: React.FC = () => (
               className="external-link button is-normal is-rounded is-dark">
               <span className="icon"><i className="ai ai-arxiv"></i></span>
               <span>arXiv</span>
+            </a>
+          </span>{' '}
+          <span className="link-block">
+            <a href="https://youtu.be/aa0VqHrKCtU" target="_blank" rel="noreferrer"
+              className="external-link button is-normal is-rounded is-dark">
+              <span className="icon"><FaYoutube /></span>
+              <span>Video</span>
             </a>
           </span>{' '}
           <span className="link-block">

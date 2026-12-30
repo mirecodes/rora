@@ -26,12 +26,12 @@ export const Methodology: React.FC = () => (
             <strong>Decomposition.</strong> CoACD splits the mesh into convex fragments.
           </li>
           <li>
-            <strong>Segmentation (user).</strong> The user clicks the fragments to group them into parts. The Gaussians
-            take the part of their nearest mesh vertices.
+            <strong>Segmentation.</strong> The user clicks the fragments to group them into parts. The Gaussians take the
+            part of their nearest mesh vertices. (user feedback included)
           </li>
           <li>
-            <strong>Articulation (user).</strong> RORA suggests joint axes for each pair of adjacent parts. The user
-            selects one, sets it to revolute or prismatic, and fine-tunes it if needed.
+            <strong>Articulation.</strong> RORA suggests joint axes for each pair of adjacent parts. The user selects
+            one, sets it to revolute or prismatic, and fine-tunes it if needed. (user feedback included)
           </li>
           <li>
             <strong>Export.</strong> The result is a URDF with one mesh and one Gaussian file per link.

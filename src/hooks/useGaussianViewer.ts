@@ -6,7 +6,7 @@ import URDFLoader from 'urdf-loader';
 import { OrbitControls } from 'three/addons/controls/OrbitControls';
 import type { SceneConfig, SplatLoadState, RobotMetadata, JointMetadata, LinkTreeLine } from '../components/Renderer/types';
 import yaml from 'js-yaml';
-import { DATA_ROOT } from '../components/Renderer/constants';
+import { DATA_ROOT, sceneUrl } from '../components/Renderer/constants';
 import { SANDBOXED } from '../components/Renderer/sandboxFetch';
 
 interface UseGaussianViewerOptions {
@@ -207,8 +207,8 @@ export function useGaussianViewer({
       if (aborted) return;
 
       const loader = new URDFLoader();
-      const scenePath = scene.path.replace(/^(data\/|ours\/)+/, '');
-      const urdfPath = `${DATA_ROOT}${scenePath}/urdf/object.urdf`;
+      const sceneRoot = sceneUrl(scene.path);
+      const urdfPath = `${sceneRoot}/urdf/object.urdf`;
       
       try {
         const robot = await new Promise<any>((resolve, reject) => {
@@ -249,7 +249,7 @@ export function useGaussianViewer({
 
         robot.updateMatrixWorld(true);
 
-        const basePath = `${DATA_ROOT}${scenePath}/gaussian`;
+        const basePath = `${sceneRoot}/gaussian`;
 
         Object.keys(robot.links).forEach((linkName) => {
           const link = robot.links[linkName];
@@ -267,10 +267,20 @@ export function useGaussianViewer({
             const g = scene.gaussians[gaussianIndex];
             const splatURL = `${basePath}/${g.file.replace('.ply', '.splat')}`;
             const inverseWorldMatrix = new THREE.Matrix4().copy(link.matrixWorld).invert();
+            const setLoadState = (patch: Partial<SplatLoadState>) => {
+              if (aborted) return;
+              loadStates[gaussianIndex] = { ...loadStates[gaussianIndex], ...patch };
+              onLoadStateChange([...loadStates]);
+            };
+            const onError = (err: unknown) => {
+              console.error(`Failed to load ${splatURL}:`, err);
+              setLoadState({ status: 'error', errorMsg: String(err) });
+            };
             const attach = (splatMesh: SplatMesh) => {
               (splatMesh as any).isSplatMesh = true;
               splatMesh.applyMatrix4(inverseWorldMatrix);
               link.add(splatMesh);
+              splatMesh.initialized.then(() => setLoadState({ status: 'loaded', progress: 100 }), onError);
             };
 
             if (SANDBOXED) {
@@ -278,13 +288,10 @@ export function useGaussianViewer({
               fetch(splatURL)
                 .then((res) => res.arrayBuffer())
                 .then((buf) => { if (!aborted) attach(new SplatMesh({ fileBytes: buf, fileName: splatURL })); })
-                .catch((err) => console.error(`Failed to load ${splatURL}:`, err));
+                .catch(onError);
             } else {
               attach(new SplatMesh({ url: splatURL }));
             }
-
-            loadStates[gaussianIndex] = { ...loadStates[gaussianIndex], status: 'loaded', progress: 100 };
-            onLoadStateChange([...loadStates]);
           }
         });
 

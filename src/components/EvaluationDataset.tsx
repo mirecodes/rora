@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import InteractiveRenderer from './Renderer/InteractiveRenderer';
 
 // Per-object results promised in the R2-3 response; values copied from the appendix of the response letter.
 const CATS = ['Category I', 'Category II', 'Category III'];
@@ -283,21 +282,17 @@ const FigureTabs: React.FC<{ dir: string; alt: string }> = ({ dir, alt }) => (
 );
 
 export const EvaluationDataset: React.FC = () => (
-  <section className="section" id="evaluation-dataset">
-    <div className="container is-max-desktop">
-      <h2 className="title is-3 has-text-centered">3. Evaluation Dataset</h2>
+    <div id="evaluation-dataset">
+      <h3 className="title is-4 mt-6">Evaluation on PartNet-Mobility</h3>
       <div className="content has-text-justified">
         <p>
-          16 objects from PartNet-Mobility with 33 movable joints: Category I (single joint, 6 objects), Category II
-          (multiple joints on one base, 6 objects), and Category III (chain, 4 objects). Methods, metrics, and
-          protocol are as in Sec. IV-A of the manuscript. AA: Articulate-Anything, AM: Articulate AnyMesh.
+          Per-object results on the 16 PartNet-Mobility objects, by category: I (single joint), II (multiple joints on
+          one base), and III (chain). Methods, metrics, and protocol are as in Sec. IV-A of the paper. AA:
+          Articulate-Anything, AM: Articulate AnyMesh.
           †Particulate is privileged since its training dataset includes PartNet-Mobility. ‡Chains (Category III) are
           outside ScrewSplat's single-base model.
         </p>
       </div>
-
-      <h3 className="title is-4 mt-6">Evaluation objects</h3>
-      <InteractiveRenderer manifestFile="scenes_partnet.json" />
 
       <h3 className="title is-4 mt-6">Joint mapping</h3>
       <p className="content has-text-justified">
@@ -329,5 +324,4 @@ export const EvaluationDataset: React.FC = () => (
       </p>
       <FigureTabs dir="eval_states" alt="Rendered evaluation states" />
     </div>
-  </section>
 );

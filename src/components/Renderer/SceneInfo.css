@@ -5,10 +5,7 @@
   -webkit-backdrop-filter: blur(10px);
   border-radius: 16px;
   border: 2px solid #0ea5e9; /* Bright blue border */
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  padding: 16px 20px 24px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
@@ -29,93 +26,59 @@
   color: #0ea5e9;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
   border-left: 4px solid #0ea5e9;
   padding-left: 12px;
 }
 
-.link-tree {
-  margin: 0;
-  padding: 8px 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  color: #1e293b;
-  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  font-size: 0.8rem;
-  line-height: 1.5;
+.kinematic-tree {
   overflow-x: auto;
 }
 
-.tree-branch {
-  color: #94a3b8;
+.kinematic-tree svg {
+  display: block;
+  margin: 0 auto;
 }
 
-.tree-joint {
-  color: #64748b;
+.kinematic-tree text {
+  text-anchor: middle;
+  font-size: 12px;
 }
 
-.joints-table-container {
-  overflow-x: auto;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+.tree-edge {
+  fill: none;
+  stroke: #94a3b8;
+  stroke-width: 1.5;
 }
 
-.joints-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.85rem;
+.tree-link rect {
+  fill: #1e293b;
 }
 
-.joints-table th {
-  background: #f8fafc;
-  padding: 6px 12px;
-  color: #64748b;
+.tree-link text {
+  fill: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tree-joint rect {
+  fill: #e0f2fe;
+  stroke: #7dd3fc;
+}
+
+.tree-joint text {
+  fill: #0369a1;
+}
+
+.tree-joint .tree-joint-name {
   font-weight: 700;
-  border-bottom: 1px solid #e2e8f0;
 }
 
-.joints-table td {
-  padding: 4px 12px;
-  color: #334155;
-  border-bottom: 1px solid #f1f5f9;
+.tree-joint.prismatic rect {
+  fill: #f3e8ff;
+  stroke: #d8b4fe;
 }
 
-.joints-table tr:hover td {
-  background: #f1f5f9;
-}
-
-.joints-table tr:last-child td {
-  border-bottom: none;
-}
-
-.tag-type {
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.tag-type.revolute {
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.tag-type.prismatic {
-  background: #f3e8ff;
-  color: #7e22ce;
-}
-
-.tag-type.continuous {
-  background: #dcfce7;
-  color: #15803d;
-}
-
-.tag-type.fixed {
-  background: #f1f5f9;
-  color: #475569;
+.tree-joint.prismatic text {
+  fill: #7e22ce;
 }

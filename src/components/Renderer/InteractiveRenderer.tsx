@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, type ReactNode } from 'react';
 import type { SceneConfig, ScenesManifest } from './types';
 import { GaussianViewer } from './GaussianViewer';
 import { SceneSidebar } from './SceneSidebar';
@@ -8,19 +8,18 @@ import type { RobotMetadata } from './types';
 import './InteractiveRenderer.css';
 
 interface InteractiveRendererProps {
-  manifestFile?: string;
+  manifestFile: string;
+  description: ReactNode;
 }
 
-export default function InteractiveRenderer({ manifestFile = 'scenes_real.json' }: InteractiveRendererProps) {
+export default function InteractiveRenderer({ manifestFile, description }: InteractiveRendererProps) {
   const [scenes, setScenes] = useState<SceneConfig[]>([]);
   const [activeScene, setActiveScene] = useState<SceneConfig | null>(null);
   const [manifestError, setManifestError] = useState<string | null>(null);
   const [robotMetadata, setRobotMetadata] = useState<RobotMetadata | null>(null);
 
-  // Load scene manifest on mount or when manifestFile changes
+  // Load scene manifest on mount
   useEffect(() => {
-    setScenes([]);
-    setActiveScene(null);
     const cleanManifest = manifestFile.replace(/^data\//, '');
     fetch(`${DATA_ROOT}${cleanManifest}`)
       .then((res) => {
@@ -76,6 +75,8 @@ export default function InteractiveRenderer({ manifestFile = 'scenes_real.json' 
           )}
         </main>
       </div>
+
+      <p className="content has-text-justified mb-0">{description}</p>
 
       {/* Row 3: Object Info */}
       <div className="renderer-row">

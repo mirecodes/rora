@@ -756,7 +756,7 @@ a:focus {
   }
 }
 
-/* Evaluation tables (Sections 2 and 3), styled like the Kinematic Structure table */
+/* Evaluation tables (Sections 1 and 3) */
 .table-container:has(> .eval-table) {
   border: 1px solid var(--border-color);
   border-radius: 14px;

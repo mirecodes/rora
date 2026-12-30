@@ -1,9 +1,42 @@
+/* Folder tabs sitting on the top border of the object selector */
+.dataset-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px;
+  margin-top: 2rem;
+}
+
+.dataset-tabs button {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -2px;
+  padding: 10px 20px;
+  border: 2px solid #0ea5e9;
+  border-radius: 12px 12px 0 0;
+  background: #e0f2fe;
+  color: #0369a1;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dataset-tabs button:hover {
+  background: #bae6fd;
+}
+
+.dataset-tabs button[aria-pressed='true'] {
+  background: #ffffff;
+  border-bottom-color: #ffffff;
+  font-weight: 700;
+}
+
 .renderer-page-container {
   display: flex;
   flex-direction: column;
   gap: 24px;
   width: 100%;
-  margin: 2rem 0;
+  margin: 0 0 2rem;
 }
 
 .renderer-row {

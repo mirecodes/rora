@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 300" width="135.20000000000002" height="390" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">
-<path d="M52 209v10H52V271M52 119v10H52V181M52 29v10H52V91" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-<rect x="6" y="225" width="92" height="36" rx="7" fill="#e0f2fe" stroke="#7dd3fc"/>
-<text x="52" y="240" fill="#0369a1" font-weight="700">joint_3_4</text>
-<text x="52" y="254" fill="#0369a1" font-weight="400">revolute</text>
-<rect x="14" y="271" width="76" height="28" rx="7" fill="#1e293b" stroke="#1e293b"/>
-<text x="52" y="289" fill="#ffffff" font-weight="600">link_4</text>
-<rect x="6" y="135" width="92" height="36" rx="7" fill="#f3e8ff" stroke="#d8b4fe"/>
-<text x="52" y="150" fill="#7e22ce" font-weight="700">joint_2_3</text>
-<text x="52" y="164" fill="#7e22ce" font-weight="400">prismatic</text>
-<rect x="14" y="181" width="76" height="28" rx="7" fill="#1e293b" stroke="#1e293b"/>
-<text x="52" y="199" fill="#ffffff" font-weight="600">link_3</text>
-<rect x="6" y="45" width="92" height="36" rx="7" fill="#e0f2fe" stroke="#7dd3fc"/>
-<text x="52" y="60" fill="#0369a1" font-weight="700">joint_1_2</text>
-<text x="52" y="74" fill="#0369a1" font-weight="400">revolute</text>
-<rect x="14" y="91" width="76" height="28" rx="7" fill="#1e293b" stroke="#1e293b"/>
-<text x="52" y="109" fill="#ffffff" font-weight="600">link_2</text>
-<rect x="14" y="1" width="76" height="28" rx="7" fill="#1e293b" stroke="#1e293b"/>
-<text x="52" y="19" fill="#ffffff" font-weight="600">link_1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 338" width="135.20000000000002" height="439.40000000000003" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">
+<path d="M52 237v7H52V301M52 137v7H52V201M52 37v7H52V101" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="6" y="251" width="92" height="36" rx="7" fill="#e0f2fe" stroke="#7dd3fc"/>
+<text x="52" y="266" fill="#0369a1" font-weight="700">joint_3_4</text>
+<text x="52" y="280" fill="#0369a1" font-weight="400">revolute</text>
+<rect x="6" y="301" width="92" height="36" rx="7" fill="#1e293b" stroke="#1e293b"/>
+<text x="52" y="323" fill="#ffffff" font-weight="600">link_4</text>
+<rect x="6" y="151" width="92" height="36" rx="7" fill="#f3e8ff" stroke="#d8b4fe"/>
+<text x="52" y="166" fill="#7e22ce" font-weight="700">joint_2_3</text>
+<text x="52" y="180" fill="#7e22ce" font-weight="400">prismatic</text>
+<rect x="6" y="201" width="92" height="36" rx="7" fill="#1e293b" stroke="#1e293b"/>
+<text x="52" y="223" fill="#ffffff" font-weight="600">link_3</text>
+<rect x="6" y="51" width="92" height="36" rx="7" fill="#e0f2fe" stroke="#7dd3fc"/>
+<text x="52" y="66" fill="#0369a1" font-weight="700">joint_1_2</text>
+<text x="52" y="80" fill="#0369a1" font-weight="400">revolute</text>
+<rect x="6" y="101" width="92" height="36" rx="7" fill="#1e293b" stroke="#1e293b"/>
+<text x="52" y="123" fill="#ffffff" font-weight="600">link_2</text>
+<rect x="6" y="1" width="92" height="36" rx="7" fill="#1e293b" stroke="#1e293b"/>
+<text x="52" y="23" fill="#ffffff" font-weight="600">link_1</text>
 </svg>

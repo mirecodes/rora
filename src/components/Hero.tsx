@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaFilePdf } from 'react-icons/fa';
+import { FaFilePdf, FaGithub } from 'react-icons/fa';
 import { BlobVideo } from './BlobVideo';
 
 export const Hero: React.FC = () => (
@@ -35,7 +35,18 @@ export const Hero: React.FC = () => (
               <span className="icon"><i className="ai ai-arxiv"></i></span>
               <span>arXiv</span>
             </a>
+          </span>{' '}
+          <span className="link-block">
+            <button type="button" disabled className="external-link button is-normal is-rounded is-dark">
+              <span className="icon"><FaGithub /></span>
+              <span>Code (Coming Soon)</span>
+            </button>
           </span>
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '1.5rem 3rem', marginTop: '2.5rem' }}>
+          <img src="./static/images/logos/eth.png" alt="ETH Zurich" style={{ height: 36 }} />
+          <img src="./static/images/logos/snu.png" alt="Seoul National University" style={{ height: 72 }} />
+          <img src="./static/images/logos/dgist.png" alt="DGIST" style={{ height: 44 }} />
         </div>
       </div>
     </div>

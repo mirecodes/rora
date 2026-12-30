@@ -56,7 +56,7 @@ body {
   box-shadow: var(--shadow-md);
 }
 
-.button.is-dark:hover {
+.button.is-dark:not(:disabled):hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
   background: var(--primary-color) !important;
@@ -78,7 +78,7 @@ body {
     transform: translateY(-2px);
 }
 
-.link-block a {
+.link-block .button {
     margin: 8px 4px;
 }
 

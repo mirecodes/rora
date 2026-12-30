@@ -1,46 +1,87 @@
-/* Folder tabs sitting on the top border of the object selector */
+/* One card holds the tabs, the object list, the 3D view and the tree */
+.object-viewer {
+  margin: 2rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 32px 64px -32px rgb(15 23 42 / 0.25);
+  overflow: hidden;
+}
+
+/* Segmented control: a white pill slides under the selected label */
 .dataset-tabs {
-  display: flex;
-  gap: 8px;
-  padding: 0 24px;
-  margin-top: 2rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 24px auto 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--background-accent);
+}
+
+.dataset-tabs::before {
+  content: '';
+  position: absolute;
+  inset: 4px 50% 4px 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.12), 0 1px 1px rgb(15 23 42 / 0.04);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dataset-tabs:has(button:last-child[aria-pressed='true'])::before {
+  transform: translateX(100%);
 }
 
 .dataset-tabs button {
-  position: relative;
-  z-index: 1;
-  margin-bottom: -2px;
-  padding: 10px 20px;
-  border: 2px solid #0ea5e9;
-  border-radius: 12px 12px 0 0;
-  background: #e0f2fe;
-  color: #0369a1;
+  position: relative; /* above the pill */
+  min-height: 40px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-secondary);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.dataset-tabs button:hover {
-  background: #bae6fd;
-}
-
+.dataset-tabs button:hover,
 .dataset-tabs button[aria-pressed='true'] {
-  background: #ffffff;
-  border-bottom-color: #ffffff;
-  font-weight: 700;
+  color: var(--text-primary);
 }
 
-.renderer-page-container {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  margin: 0 0 2rem;
+.dataset-tabs button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
 }
 
-.renderer-row {
-  width: 100%;
+@media (max-width: 768px) {
+  .dataset-tabs button {
+    padding: 0 10px;
+    font-size: 0.75rem;
+  }
+
+  /* 320px wide, so it needs the smaller margin to fit a phone */
+  .object-viewer .viewer-controls-panel {
+    right: 10px;
+  }
+}
+
+@keyframes viewer-fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .object-viewer *,
+  .object-viewer *::before {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 .renderer-viewer-section {
@@ -48,9 +89,6 @@
   height: 600px;
   overflow: hidden;
   background: #060610; /* Keep monitor dark */
-  border-radius: 20px;
-  border: 2px solid #0ea5e9; /* Bright blue border */
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
   position: relative;
 }
 

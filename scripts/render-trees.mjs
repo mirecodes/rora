@@ -1,14 +1,18 @@
 // Draws the kinematic tree of every object in the scene manifests, from its URDF, into
-// public/static/images/kinematic_trees/<id>.svg. Re-run after adding or changing an object.
+// public/static/images/kinematic_trees/<id>.svg and <id>_narrow.svg. Re-run after adding or changing an object.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { HF_ROOT } from '../src/components/Renderer/constants.ts';
 
 const OUT = 'public/static/images/kinematic_trees';
 const MANIFESTS = ['scenes_real.json', 'scenes_partnet.json'];
 
-// Links and joints are boxes of one size, evenly spaced. SCALE sets the full size on the page.
-const W = 92, H = 36, GAP = 14, COL = W + 12, ROW = 2 * (H + GAP), PAD = 1, SCALE = 1.3;
-const COLORS = { revolute: ['#e0f2fe', '#7dd3fc', '#0369a1'], prismatic: ['#f3e8ff', '#d8b4fe', '#7e22ce'] };
+// Links and joints are blocks of one size. FORK is the gap from a link to its joints, STEM from a joint to its link,
+// GAP between neighbors. SCALE sets the full size on the page.
+const W = 96, H = 40, FORK = 36, STEM = 14, GAP = 14, PAD = 6, SCALE = 1.15;
+const JOINTS = {
+  revolute: { fill: '#f0f9ff', stroke: '#bae6fd', ink: '#0369a1', icon: 'M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5' },
+  prismatic: { fill: '#f5f3ff', stroke: '#ddd6fe', ink: '#6d28d9', icon: 'M2 12h20M18 8l4 4-4 4M6 8l-4 4 4 4' },
+};
 
 function parseJoints(urdf) {
   return [...urdf.matchAll(/<joint\b([^>]*)>([\s\S]*?)<\/joint>/g)]
@@ -21,36 +25,47 @@ function parseJoints(urdf) {
     .filter((j) => j.type !== 'fixed'); // only base -> link_1
 }
 
-function drawTree(joints) {
-  const edges = [], boxes = [];
-  let leaves = 0, bottom = 0;
-  const box = (x, y, fill, stroke) =>
-    `<rect x="${x - W / 2}" y="${y}" width="${W}" height="${H}" rx="7" fill="${fill}" stroke="${stroke}"/>`;
-  const text = (x, y, fill, weight, s) => `<text x="${x}" y="${y}" fill="${fill}" font-weight="${weight}">${s}</text>`;
+// across: the tree grows left to right; otherwise top to bottom.
+function drawTree(joints, across) {
+  const edges = [], blocks = [];
+  let leaves = 0, end = 0;
+  // m runs along the tree from the root, c across it.
+  const [size, breadth] = across ? [W, H] : [H, W];
+  const at = (m, c) => (across ? [m, c] : [c, m]);
+  const block = (m, c, fill, stroke, body) => {
+    const [x, y] = at(m + size / 2, c);
+    blocks.push(`<g transform="translate(${x} ${y})"><rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="10" fill="${fill}" stroke="${stroke}" filter="url(#s)"/>${body}</g>`);
+  };
 
-  // Each leaf takes one column; a parent sits centered over its children.
-  const place = (link, y, joint) => {
+  // Each leaf takes one lane; a parent sits centered on its children.
+  const place = (link, m, joint) => {
     const children = joints
       .filter((j) => j.parent === link)
       .sort((a, b) => a.child.localeCompare(b.child, undefined, { numeric: true }));
-    const xs = children.map((j) => place(j.child, y + ROW, j));
-    const x = xs.length ? (xs[0] + xs.at(-1)) / 2 : COL * (leaves++ + 0.5);
-    bottom = Math.max(bottom, y + H);
-    for (const cx of xs) edges.push(`M${x} ${y + H}v${GAP / 2}H${cx}V${y + ROW}`);
-    if (joint) {
-      const [fill, stroke, ink] = COLORS[joint.type];
-      const top = y - GAP - H;
-      boxes.push(box(x, top, fill, stroke), text(x, top + 15, ink, 700, joint.name), text(x, top + 29, ink, 400, joint.type));
+    const fork = m + size, turn = fork + FORK / 2, next = fork + FORK;
+    const cs = children.map((j) => place(j.child, next + size + STEM, j));
+    const c = cs.length ? (cs[0] + cs.at(-1)) / 2 : PAD + breadth / 2 + (breadth + GAP) * leaves++;
+    end = Math.max(end, m + size);
+    for (const cc of cs) {
+      edges.push(`M${at(fork, c)}C${at(turn, c)} ${at(turn, cc)} ${at(next, cc)}M${at(next + size, cc)}L${at(next + size + STEM, cc)}`);
     }
-    boxes.push(box(x, y, '#1e293b', '#1e293b'), text(x, y + 22, '#ffffff', 600, link));
-    return x;
+    if (joint) {
+      const { fill, stroke, ink, icon } = JOINTS[joint.type];
+      block(m - STEM - size, c, fill, stroke,
+        `<path transform="translate(-40 -8) scale(.667)" d="${icon}" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<text x="-17" y="-2" fill="${ink}" font-weight="600">${joint.name}</text><text x="-17" y="12" fill="${ink}" font-size="11">${joint.type}</text>`);
+    }
+    block(m, c, '#fff', '#cbd5e1', `<text y="4" fill="#0f172a" font-weight="600" text-anchor="middle">${link}</text>`);
+    return c;
   };
   place(joints.find((j) => !joints.some((k) => k.child === j.parent)).parent, PAD);
 
-  const w = COL * leaves, h = bottom + PAD;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * SCALE}" height="${h * SCALE}" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">
+  const [w, h] = at(end + PAD, 2 * PAD + (breadth + GAP) * leaves - GAP);
+  // An SVG shown as an image cannot use the page's web font, so it takes the visitor's system font.
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${Math.round(w * SCALE)}" height="${Math.round(h * SCALE)}" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12">
+<filter id="s" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0f172a" flood-opacity=".1"/></filter>
 <path d="${edges.join('')}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-${boxes.join('\n')}
+${blocks.join('\n')}
 </svg>
 `;
 }
@@ -61,7 +76,11 @@ await Promise.all(
   scenes.map(async ({ id, path }) => {
     const res = await fetch(`${HF_ROOT}${path}/urdf/object.urdf`);
     if (!res.ok) throw new Error(`${id}: HTTP ${res.status}`);
-    writeFileSync(`${OUT}/${id}.svg`, drawTree(parseJoints(await res.text())));
+    const joints = parseJoints(await res.text());
+    const chained = joints.some((j) => joints.some((k) => k.child === j.parent));
+    writeFileSync(`${OUT}/${id}.svg`, drawTree(joints, true));
+    // For phones: a chain of joints is too long to read left to right, so it goes top to bottom.
+    writeFileSync(`${OUT}/${id}_narrow.svg`, drawTree(joints, !chained));
   }),
 );
 console.log(`wrote ${scenes.length} trees to ${OUT}/`);

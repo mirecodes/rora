@@ -15,15 +15,17 @@ export const ArticulationResults: React.FC = () => {
 
         <h3 className="title is-4">Articulated object rendering</h3>
         <p className="content">Select an object and move its joints.</p>
-        <div className="dataset-tabs">
-          {TABS.map((t) => (
-            <button key={t.manifest} type="button" aria-pressed={t === tab} onClick={() => setTab(t)}>
-              {t.label}
-            </button>
-          ))}
+        <div className="object-viewer">
+          <div className="dataset-tabs">
+            {TABS.map((t) => (
+              <button key={t.manifest} type="button" aria-pressed={t === tab} onClick={() => setTab(t)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+          {/* key: remount per tab, so nothing of the previous object stays on screen */}
+          <InteractiveRenderer key={tab.manifest} manifestFile={tab.manifest} />
         </div>
-        {/* key: remount per tab, so nothing of the previous object stays on screen */}
-        <InteractiveRenderer key={tab.manifest} manifestFile={tab.manifest} />
 
         <h3 className="title is-4 mt-6">Real-world objects</h3>
         <p className="content has-text-justified">

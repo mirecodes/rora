@@ -1,98 +1,121 @@
-.object-selector {
-  width: 100%;
-  padding: 24px;
-  background: rgba(255, 255, 255, 0.7); /* Light glass */
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 16px;
-  border: 2px solid #0ea5e9; /* Bright blue border */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-}
-
-.selector-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #0ea5e9; /* Blue title */
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 20px;
-}
-
+/* Two full rows on both tabs: 6 columns for 12 objects, 8 for 16 */
 .selector-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px 12px;
+  min-height: 302px; /* keeps the card in place while the list loads */
+  padding: 20px 24px 24px;
+}
+
+.selector-grid:has(> :nth-child(13)) {
+  grid-template-columns: repeat(8, 1fr);
 }
 
 .selector-item {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  background: transparent;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
   border: none;
+  background: none;
+  font: inherit;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
-  width: 90px;
-}
-
-.selector-item:hover {
-  transform: translateY(-5px);
+  animation: viewer-fade-in 0.35s ease-out;
 }
 
 .selector-square {
-  width: 90px;
-  height: 90px;
-  border-radius: 16px;
-  background: #f8fafc; /* Light gray background */
-  border: 2px solid transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  height: 96px;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: #fff;
   overflow: hidden;
-  transition: all 0.2s ease;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .selector-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 6px;
-  border-radius: 14px;
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  max-width: 100%;
+  max-height: 100%;
+  transition: transform 0.3s ease-out;
+}
+
+/* The real-object photos have a gray background (229). Lifted to 238, it blends into a tile of the same gray, and the
+   white lamp and router still stand out. */
+.selector-square:has(img:not([src*='/partnet/'])) {
+  background: #eee;
+}
+
+.selector-img:not([src*='/partnet/']) {
+  filter: brightness(1.04);
+}
+
+/* This photo has a darker strip along its right edge */
+.selector-img[src$='/wifi.png'] {
+  clip-path: inset(0 4% 0 0);
+}
+
+.selector-item:hover .selector-square {
+  border-color: var(--text-light);
 }
 
 .selector-item:hover .selector-img {
-  transform: scale(1.1);
+  transform: scale(1.06);
 }
 
-.selector-item.active .selector-square {
-  border-color: #0ea5e9;
-  background: rgba(14, 165, 233, 0.08);
-  box-shadow: 0 8px 16px rgba(14, 165, 233, 0.2);
+.selector-item[aria-pressed='true'] .selector-square {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color), 0 10px 20px -10px rgb(14 165 233 / 0.5);
+}
+
+.selector-item:focus-visible {
+  outline: none;
+}
+
+.selector-item:focus-visible .selector-square {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
 }
 
 .selector-placeholder {
-  color: #cbd5e1; /* Light gray icon */
-  transition: color 0.2s ease;
-}
-
-.selector-item.active .selector-placeholder {
-  color: #0ea5e9;
+  color: #cbd5e1;
 }
 
 .selector-name {
-  font-size: 0.8rem;
-  color: #64748b; /* Slate text */
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-secondary);
   text-align: center;
-  width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  transition: color 0.2s ease;
 }
 
-.selector-item.active .selector-name {
-  color: #0ea5e9;
+.selector-item:hover .selector-name,
+.selector-item[aria-pressed='true'] .selector-name {
+  color: var(--text-primary);
+}
+
+.selector-item[aria-pressed='true'] .selector-name {
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .selector-grid,
+  .selector-grid:has(> :nth-child(13)) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 8px;
+    padding: 16px 12px 20px;
+  }
+
+  .selector-square {
+    height: 72px;
+    padding: 6px;
+  }
+
+  .selector-name {
+    font-size: 0.75rem;
+  }
 }

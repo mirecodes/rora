@@ -24,9 +24,11 @@ export default function InteractiveRenderer({ manifestFile }: InteractiveRendere
         return res.json() as Promise<ScenesManifest>;
       })
       .then((manifest) => {
-        setScenes(manifest.scenes);
-        if (manifest.scenes.length > 0) {
-          setActiveScene(manifest.scenes[0]);
+        // The tab already says "Real Objects", so "Real Lamp" is shown as "Lamp".
+        const list = manifest.scenes.map((s) => ({ ...s, name: s.name.replace(/^Real /, '') }));
+        setScenes(list);
+        if (list.length > 0) {
+          setActiveScene(list[0]);
         }
       })
       .catch((err) => {
@@ -40,38 +42,31 @@ export default function InteractiveRenderer({ manifestFile }: InteractiveRendere
   }, []);
 
   return (
-    <div className="renderer-page-container">
-      {/* Row 1: Object Selector */}
-      <div className="renderer-row">
-        <SceneSidebar
-          scenes={scenes}
-          activeSceneId={activeScene?.id ?? null}
-          onSelectScene={handleSelectScene}
-        />
-      </div>
+    <>
+      <SceneSidebar
+        scenes={scenes}
+        activeSceneId={activeScene?.id ?? null}
+        onSelectScene={handleSelectScene}
+      />
 
-      {/* Row 2: Viewer */}
-      <div className="renderer-row">
-        <main className="renderer-viewer-section">
-          {manifestError ? (
-            <div className="renderer-error">
-              <div className="renderer-error-icon">⚠️</div>
-              <h2>Failed to load scene manifest</h2>
-              <p>{manifestError}</p>
-            </div>
-          ) : activeScene ? (
-            <GaussianViewer scene={activeScene} />
-          ) : (
-            <div className="renderer-placeholder">
-              <div className="placeholder-icon">◎</div>
-              <p>Loading scenes…</p>
-            </div>
-          )}
-        </main>
-      </div>
+      <main className="renderer-viewer-section">
+        {manifestError ? (
+          <div className="renderer-error">
+            <div className="renderer-error-icon">⚠️</div>
+            <h2>Failed to load scene manifest</h2>
+            <p>{manifestError}</p>
+          </div>
+        ) : activeScene ? (
+          <GaussianViewer scene={activeScene} />
+        ) : (
+          <div className="renderer-placeholder">
+            <div className="placeholder-icon">◎</div>
+            <p>Loading scenes…</p>
+          </div>
+        )}
+      </main>
 
-      {/* Row 3: Object Info */}
-      <div className="renderer-row">{activeScene && <SceneInfo scene={activeScene} />}</div>
-    </div>
+      {activeScene && <SceneInfo scene={activeScene} />}
+    </>
   );
 }

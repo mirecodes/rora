@@ -4,7 +4,6 @@ import { Abstract } from './components/Abstract';
 import { Introduction } from './components/Introduction';
 import { ArticulationResults } from './components/ArticulationResults';
 import { RoboticApplications } from './components/RoboticApplications';
-import { UserStudy } from './components/UserStudy';
 import { BibTeX } from './components/BibTeX';
 
 function App() {
@@ -17,7 +16,6 @@ function App() {
         <Introduction />
         <ArticulationResults />
         <RoboticApplications />
-        <UserStudy />
         <BibTeX />
       </main>
     </>

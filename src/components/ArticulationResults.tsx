@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import InteractiveRenderer from './Renderer/InteractiveRenderer';
-import { EvaluationDataset } from './EvaluationDataset';
 
 const TABS = [
   { label: 'Real Objects', manifest: 'scenes_real.json' },
@@ -38,8 +37,6 @@ export const ArticulationResults: React.FC = () => {
           Category II (multiple joints on one base, 6 objects), and Category III (chain, 4 objects). Each is
           reconstructed from rendered views of one static configuration.
         </p>
-
-        <EvaluationDataset />
       </div>
     </section>
   );

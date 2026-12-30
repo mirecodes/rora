@@ -33,10 +33,4 @@ export interface JointMetadata {
   min: number;
   max: number;
   value: number;
-  parent: string;
-  child: string;
-}
-
-export interface RobotMetadata {
-  joints: JointMetadata[];
 }

@@ -9,17 +9,6 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-.scene-info-empty {
-  width: 100%;
-  padding: 60px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 16px;
-  color: #94a3b8;
-  font-size: 1rem;
-  border: 2px dashed #e2e8f0;
-}
-
 .info-title {
   font-size: 0.9rem;
   font-weight: 700;
@@ -31,54 +20,12 @@
   padding-left: 12px;
 }
 
+/* Scales with the screen, never scrolls */
 .kinematic-tree {
-  overflow-x: auto;
-}
-
-.kinematic-tree svg {
   display: block;
   margin: 0 auto;
-}
-
-.kinematic-tree text {
-  text-anchor: middle;
-  font-size: 12px;
-}
-
-.tree-edge {
-  fill: none;
-  stroke: #94a3b8;
-  stroke-width: 1.5;
-}
-
-.tree-link rect {
-  fill: #1e293b;
-}
-
-.tree-link text {
-  fill: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.tree-joint rect {
-  fill: #e0f2fe;
-  stroke: #7dd3fc;
-}
-
-.tree-joint text {
-  fill: #0369a1;
-}
-
-.tree-joint .tree-joint-name {
-  font-weight: 700;
-}
-
-.tree-joint.prismatic rect {
-  fill: #f3e8ff;
-  stroke: #d8b4fe;
-}
-
-.tree-joint.prismatic text {
-  fill: #7e22ce;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 80vh;
 }

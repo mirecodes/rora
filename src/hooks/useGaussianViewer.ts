@@ -4,7 +4,7 @@ import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
 import URDFLoader from 'urdf-loader';
 // @ts-ignore
 import { OrbitControls } from 'three/addons/controls/OrbitControls';
-import type { SceneConfig, SplatLoadState, RobotMetadata, JointMetadata } from '../components/Renderer/types';
+import type { SceneConfig, SplatLoadState, JointMetadata } from '../components/Renderer/types';
 import yaml from 'js-yaml';
 import { DATA_ROOT, HF_ROOT } from '../components/Renderer/constants';
 import { SANDBOXED } from '../components/Renderer/sandboxFetch';
@@ -34,7 +34,6 @@ export function useGaussianViewer({
   const jointHelpersRef = useRef<THREE.Group | null>(null);
   const gridRef = useRef<THREE.GridHelper | null>(null);
   const [joints, setJoints] = useState<JointMetadata[]>([]);
-  const [robotMetadata, setRobotMetadata] = useState<RobotMetadata | null>(null);
 
   // Function to sync visibility across all meshes
   const syncMeshVisibility = useCallback((visible: boolean) => {
@@ -51,7 +50,7 @@ export function useGaussianViewer({
   // Update visibility when toggle changes
   useEffect(() => {
     syncMeshVisibility(meshVisible);
-  }, [meshVisible, syncMeshVisibility, robotMetadata]);
+  }, [meshVisible, syncMeshVisibility, joints]);
 
   // Update joint helpers visibility
   useEffect(() => {
@@ -215,13 +214,10 @@ export function useGaussianViewer({
               min: joint.limit ? (joint.jointType === 'revolute' ? joint.limit.lower * (180 / Math.PI) : joint.limit.lower) : -180,
               max: joint.limit ? (joint.jointType === 'revolute' ? joint.limit.upper * (180 / Math.PI) : joint.limit.upper) : 180,
               value: initialJoints[name] ?? 0,
-              parent: joint.parent ? joint.parent.name : 'none',
-              child: Object.keys(robot.links).find(linkName => robot.links[linkName].parent === joint) || 'none',
             });
           }
         });
         setJoints(discoveredJoints);
-        setRobotMetadata({ joints: discoveredJoints });
 
         robot.updateMatrixWorld(true);
 
@@ -410,5 +406,5 @@ export function useGaussianViewer({
     };
   }, [scene, containerRef, onLoadStateChange]); // Only re-init when scene or core refs change
 
-  return { joints, robotMetadata };
+  return joints;
 }

@@ -4,7 +4,6 @@ import { GaussianViewer } from './GaussianViewer';
 import { SceneSidebar } from './SceneSidebar';
 import { SceneInfo } from './SceneInfo';
 import { DATA_ROOT } from './constants';
-import type { RobotMetadata } from './types';
 import './InteractiveRenderer.css';
 
 interface InteractiveRendererProps {
@@ -15,7 +14,6 @@ export default function InteractiveRenderer({ manifestFile }: InteractiveRendere
   const [scenes, setScenes] = useState<SceneConfig[]>([]);
   const [activeScene, setActiveScene] = useState<SceneConfig | null>(null);
   const [manifestError, setManifestError] = useState<string | null>(null);
-  const [robotMetadata, setRobotMetadata] = useState<RobotMetadata | null>(null);
 
   // Load scene manifest on mount
   useEffect(() => {
@@ -62,10 +60,7 @@ export default function InteractiveRenderer({ manifestFile }: InteractiveRendere
               <p>{manifestError}</p>
             </div>
           ) : activeScene ? (
-            <GaussianViewer 
-              scene={activeScene} 
-              onMetadataChange={setRobotMetadata}
-            />
+            <GaussianViewer scene={activeScene} />
           ) : (
             <div className="renderer-placeholder">
               <div className="placeholder-icon">◎</div>
@@ -76,9 +71,7 @@ export default function InteractiveRenderer({ manifestFile }: InteractiveRendere
       </div>
 
       {/* Row 3: Object Info */}
-      <div className="renderer-row">
-        <SceneInfo metadata={robotMetadata} />
-      </div>
+      <div className="renderer-row">{activeScene && <SceneInfo scene={activeScene} />}</div>
     </div>
   );
 }

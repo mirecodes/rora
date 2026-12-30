@@ -1,15 +1,14 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
-import type { SceneConfig, SplatLoadState, RobotMetadata } from './types';
+import type { SceneConfig, SplatLoadState } from './types';
 import { useGaussianViewer } from '../../hooks/useGaussianViewer';
 import { LoadingOverlay } from './LoadingOverlay';
 import './GaussianViewer.css';
 
 interface GaussianViewerProps {
   scene: SceneConfig | null;
-  onMetadataChange?: (metadata: RobotMetadata | null) => void;
 }
 
-export function GaussianViewer({ scene, onMetadataChange }: GaussianViewerProps) {
+export function GaussianViewer({ scene }: GaussianViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [loadStates, setLoadStates] = useState<SplatLoadState[]>([]);
   
@@ -24,7 +23,7 @@ export function GaussianViewer({ scene, onMetadataChange }: GaussianViewerProps)
     setLoadStates(states);
   }, []);
 
-  const { joints, robotMetadata } = useGaussianViewer({
+  const joints = useGaussianViewer({
     containerRef,
     scene,
     onLoadStateChange: handleLoadStateChange,
@@ -34,12 +33,6 @@ export function GaussianViewer({ scene, onMetadataChange }: GaussianViewerProps)
     globalRotation,
     jointValues,
   });
-
-  useEffect(() => {
-    if (onMetadataChange) {
-      onMetadataChange(robotMetadata);
-    }
-  }, [robotMetadata, onMetadataChange]);
 
   // Initialize joint values when joints are discovered
   useEffect(() => {

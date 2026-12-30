@@ -69,7 +69,7 @@ export function LoadingOverlay({ loadStates }: LoadingOverlayProps) {
           <div className="progress-value">{Math.round(displayProgress)}%</div>
         </div>
 
-        <h3 className="loading-title">Loading Gaussian Splats</h3>
+        <h3 className="loading-title">Loading Articulated Asset</h3>
 
         {hasError && (
           <p className="loading-error-hint">
